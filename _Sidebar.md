@@ -2,7 +2,7 @@
 * [Getting Started](Getting-Started)
 * [FAQ](FAQ)
 * Plugin
-    * [Overview](plugin/Overview)
+    * [Overview](Overview)
     * [Kotless Config](plugin/Kotless-Config)
     * [WebApp Config](plugin/WebApp-Config)
     * [Tasks](plugin/Tasks)
