@@ -1,5 +1,3 @@
-## WebApp Configuration
-
 WebApp configuration in a Kotless gradle plugin defines project-specific 
 deployment configuration.
 

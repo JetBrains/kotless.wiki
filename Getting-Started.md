@@ -1,5 +1,3 @@
-## Getting started
-
 In this short tutorial we will overview all steps of Kotless-based application creation. 
 
 ### Preliminaries

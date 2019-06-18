@@ -1,5 +1,3 @@
-# Kotless
-
 [![JetBrains incubator project](https://jb.gg/badges/incubator-flat-square.svg)](https://confluence.jetbrains.com/display/ALL/JetBrains+on+GitHub)
 
 Kotless stands for Kotlin serverless framework. 
@@ -11,4 +9,4 @@ Kotless Wiki overviews all the main parts of the framework.
 
 First of all, start with the [Getting Started](/GettingStarted.md)
 
-Once you've grabbed the basics, take a deep dive into [DSL](/dsl/Overview.md) and [Plugin](/plugin/Overview.md)
+Once you've grabbed the basics, take a deep dive into [DSL](/dsl/Overview.md) and [Plugin](/plugin/Overvie**w.md)

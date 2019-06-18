@@ -1,5 +1,3 @@
-## Tasks
-
 Kotless have two types of tasks -- service and end-user. In spite of fact that service
 tasks are also available for end-user, you should not call them explicitly. All of them will
 be called as dependencies of end-user tasks.

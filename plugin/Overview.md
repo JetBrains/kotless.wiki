@@ -1,5 +1,3 @@
-## Kotless Gradle Plugin
-
 Kotless gradle plugin is a key object in Kotless architecture. It tightens up 
 abstract representation of Serverless application and it's actual deployment.
 
