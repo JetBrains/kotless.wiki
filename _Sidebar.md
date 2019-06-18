@@ -9,5 +9,5 @@
 * DSL
     * [Overview](dsl/Overview.md)
     * [HTTP API](dsl/HTTP.md)
-    * [LifeCycle API](dsl/Lifecycle.md)
+    * [Lifecycle API](dsl/Lifecycle.md)
     * [Permissions API](dsl/Permissions.md)
