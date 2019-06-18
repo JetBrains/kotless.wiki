@@ -1,4 +1,4 @@
-* [Overview](Kotless.md)
+* [Overview](Home.md)
 * [Getting Started](Getting-Started.md)
 * [FAQ](FAQ.md)
 * Plugin
