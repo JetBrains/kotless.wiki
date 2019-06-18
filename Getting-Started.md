@@ -18,7 +18,7 @@ it to cloud provider.
 You will need to apply a plugin to project at `build.gradle.kts`:
 
 ```kotlin
-id("org.jetbrains.kotless") version "0.1.0-SNAPSHOT" apply true
+id("io.kotless") version "0.1.0" apply true
 ```
 
 To use Kotless DSL in project you will need to add a repository with DSL and
@@ -29,7 +29,7 @@ repositories {
     jcenter()
 }
 dependencies {
-    compile("org.jetbrains.kotless", "lang", "0.1.0-SNAPSHOT")
+    compile("io.kotless", "lang", "0.1.0")
 }
 ```
 

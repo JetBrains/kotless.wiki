@@ -1,5 +1,3 @@
-## Lifecycle API
-
 Kotless DSL provides an interface to control and extend lambda lifecycle.
 It includes extension points for warming and initialization sequences.
 

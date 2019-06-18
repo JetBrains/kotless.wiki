@@ -8,6 +8,6 @@
     * [Tasks](Tasks)
 * DSL
     * [Overview](DSL-Overview)
-    * [HTTP API](HTTP)
-    * [Lifecycle API](Lifecycle)
-    * [Permissions API](Permissions)
+    * [HTTP API](HTTP-API)
+    * [Lifecycle API](Lifecycle-API)
+    * [Permissions API](Permissions-API)

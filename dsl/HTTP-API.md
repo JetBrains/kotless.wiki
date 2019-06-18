@@ -1,5 +1,3 @@
-## HTTP Server API
-
 Kotless DSL provides simple, but yet powerful DSL to create HTTP-based
 applications. It includes annotations to create HTTP routes, deploy 
 static files, extensible serialization, HTTP request interceptors

@@ -1,5 +1,3 @@
-## Kotless Configuration
-
 Kotless configuration of Gradle plugin consists of a few globally applied parts:
 * Terraform configuration
 * Kotless service configuration

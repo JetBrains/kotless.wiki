@@ -1,5 +1,3 @@
-## Kotless DSL
-
 Kotless DSL is a set of interfaces to various subsystems helping you
 to build your serverless application.
 
