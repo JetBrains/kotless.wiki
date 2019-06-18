@@ -6,13 +6,13 @@ it is mature Infrastructure as a Code tool, which is not constrained to one clou
 
 Owing to Terraform Kotless may support Azure or Google Cloud in the future without major changes in architecture.
 
-### Will you support <cloud-name>?
+### Will you support *cloud-name*?
 
 Right now, Kotless supports only AWS deployments. Nevertheless, we consider support
 of other cloud providers. File issue at project or upvote existing, and we will make
 our best to support cloud provider you need.
 
-### Will you support <aws-functionality-name>?
+### Will you support *aws-functionality-name*?
 
 First of all, take a look at our roadmap. Probably, we already consider implementation
 of functionality you need in later versions. 
