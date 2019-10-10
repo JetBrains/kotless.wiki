@@ -36,7 +36,7 @@ config {
     }
     
     //see details in a WebApp Configuration docs
-    webapp(project) {
+    webapp {
         packages = setOf("org.example.kotless")
         route53 = Route53("kotless", "example.com")
         lambda {

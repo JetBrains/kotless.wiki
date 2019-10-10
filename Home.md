@@ -2,7 +2,7 @@
 
 Kotless stands for Kotlin serverless framework. 
 
-It aims to reduce the routine of serverless deployment creation and generates it straight
+It aims to reduce the routine of serverless deployment creation and generates deployment straight
 from the code of the application itself. 
 
 Kotless Wiki overviews all the main parts of the framework.

@@ -32,9 +32,6 @@ AWS provider and bucket for `tfstate`.
 You will need to set up `region` and `profile` -- region for deployment
 and local profile used for it accordingly.
 
-Note, that right now Kotless supports deployment only to `us-east-1` region. 
-We are working on a fix of this issue.
-
 Here is the simplest possible snippet with a setup of terraform configuration:
 
 ```kotlin
@@ -54,7 +51,7 @@ Kotless service configuration is a set of directories, S3 bucket and few values
 used by Kotless to deploy your application.
 
 You will need to set up `bucket` -- it is a name of bucket that Kotless will use to 
-store all files. For example, Kotless will store there packed jars and static files.
+store all files. For example, it will store there packed jars and static files.
 
 You can set `resource-prefix` variable -- it is a prefix  with which all created 
 in a cloud resources will be prepended. `resource-prefix` can be used to deploy few

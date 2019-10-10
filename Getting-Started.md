@@ -7,8 +7,6 @@ To use Kotless in you project you will need:
 * S3 bucket to store kotless-related artifacts
 * ACM certificate for DNS name at US-EAST-1
 
-Note: right now Kotless supports deployment only to US-EAST-1 region. We are working on a fix of this issue.
-
 ### Setting up Gradle project
 
 First of all, you will need to set up Gradle for your project. Kotless uses Gradle tasks
@@ -88,7 +86,7 @@ Note, that dynamic route function may have parameters. Parameters will be taken 
 URL and body (if presented) and deserialized to parameters of function. Moreover, the
 result of function also will be serialized to HTTP response automatically. 
 
-In case you need full control on the HTTP response you may return `HttpResponse` object,
+In case you will need a full control on the HTTP response you may return `HttpResponse` object,
 which will be passed to ApiGateway without any changes.
 
 ### Adding statics to your application
@@ -112,7 +110,7 @@ At the end you will need to deploy you Kotless-based application to AWS. Check, 
 you have fulfilled all the preliminaries and execute task `deploy` in Gradle.
 
 Kotless will download Terraform, generate deployment code, pack lambda and, at the end,
-will apply all of it to AWS. 
+will deploy application to AWS. 
 
 At the moment deploy is done your application will start serving requests at the
 Route53 DNS name you have assigned to it. 

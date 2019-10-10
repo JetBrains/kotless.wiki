@@ -3,6 +3,7 @@ to build your serverless application.
 
 It includes:
 * HTTP API - DSL to create HTTP-based applications
+* Events API - annotations to subscribe to events
 * Lifecycle API - interfaces to control and extend lambda lifecycle
 * Permissions API - annotations to grant permissions to resources in a declarative way
 
