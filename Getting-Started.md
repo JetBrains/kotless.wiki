@@ -16,18 +16,18 @@ it to cloud provider.
 You will need to apply a plugin to project at `build.gradle.kts`:
 
 ```kotlin
-id("io.kotless") version "0.1.0" apply true
+id("io.kotless") version "0.1.1" apply true
 ```
 
-To use Kotless DSL in project you will need to add a repository with DSL and
-add needed compile dependency:
+To use Kotless DSL in project you will need to set up a maven repository with DSL and
+add needed dependency:
 
 ```kotlin
 repositories {
     jcenter()
 }
 dependencies {
-    compile("io.kotless", "lang", "0.1.0")
+    implementation("io.kotless", "lang", "0.1.1")
 }
 ```
 
@@ -39,10 +39,10 @@ kotless {
         //bucket that kotless will use to store its artifacts
         bucket = "kotless-example-bucket"
         //prefix that will be added to all resources created in AWS
-        resourcePrefix = "dev-"
+        prefix = "dev"
 
         //directory against which @StaticGet annotated files are resolved
-        workDirectory = File(project.projectDir, "src/main/static")
+        workDirectory = file("src/main/static")
 
         terraform {
             profile = "example-profile"
@@ -50,7 +50,7 @@ kotless {
         }
     }
     //webapp for this gradle project
-    webapp(project) {
+    webapp {
         //configuration of lambda created
         lambda {
             memoryMb = 1024
@@ -70,7 +70,7 @@ kotless {
 Let's write your first dynamic route. 
 
 In Kotless terminology "dynamic route" is an HTTP route processed by a lambda. 
-On the contrary, "static route" is an HTTP route mapped to S3 file. 
+On the contrary, "static route" is an HTTP route mapped to S3 object. 
 
 Creating of dynamic route is relatively simple. This code snippet will
 create route at HTTP path `/` which will print "Hello world!"
@@ -91,7 +91,7 @@ which will be passed to ApiGateway without any changes.
 
 ### Adding statics to your application
 
-Often applications includes static resources, e.g. CSS and JS files. It is a very wasteful
+Most of the real world applications contain static resources, e.g. CSS and JS files. It is a very wasteful
 spending of resources to serve static resources with lambdas. So, Kotless proposes solution --
 static resources mapped directly to S3.
 

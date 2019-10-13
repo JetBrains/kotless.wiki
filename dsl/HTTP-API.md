@@ -16,7 +16,7 @@ static files located right at S3.
 Kotless supports `Get` and `Post` function annotations. Each function
 annotated with them will create new HTTP route with appropriate method.
 
-Functions may have parameters. Deserialization of parameters, if it is 
+Functions may have parameters. Deserialization of parameters, in case of 
 primitive types, will be done automatically. Also, you can [extend
 deserialization](#Serialization) to support non-primitive types as function parameters.
 
@@ -38,7 +38,7 @@ fun root(): String {
 During processing of HTTP request `KotlessContext.HTTP` object is available
 for user. 
 
-Context includes current HTTP request processed at field `request`. 
+Context includes current HTTP request at field `request`. 
 
 Note, that call to `request` may throw `KotlinNullPointerException` if this
 call is performed not in context of HTTP request processing (basically, not 
@@ -120,7 +120,7 @@ val preparedLink = API::root.href("parameter")
 
 ### Static
 
-Static HTTP API of Kotless is, basically, a convenient way of creating HTTP routes
+Static HTTP API of Kotless is a convenient way of creating HTTP routes
 which are served via static files. 
 
 To create static route you need to use `@StaticGet` annotation.

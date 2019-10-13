@@ -1,10 +1,6 @@
 WebApp configuration in a Kotless gradle plugin defines project-specific 
 deployment configuration.
 
-First of all, `webapp` function receives `Project` as a first argument.
-This project will be considered as a source of defined web application.
-It means, that in sources of this project will be performed a lookup 
-for DSL usage.
 
 In WebApp configuration you must set `packages` variable -- it is a set
 of packages under which Kotless will look for usages of DSL. All other
@@ -20,7 +16,7 @@ configuration.
 Here is the simple snippet of the webapp configuration:
 
 ```kotlin
-webapp(project) {
+webapp {
     packages = setOf("org.example.kotless")
     route53 = Route53("kotless", "example.com")
     lambda {

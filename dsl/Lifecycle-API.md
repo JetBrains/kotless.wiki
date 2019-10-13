@@ -4,7 +4,7 @@ It includes extension points for warming and initialization sequences.
 ### Warming
 
 Kotless lambdas can be autowarmed. It means, that some scheduler will
-periodically (by default, each 3 minutes) call lambda to be sure, that
+periodically (by default, each 5 minutes) call lambda to be sure, that
 it will not be displaced from hot pool of cloud provider.
 
 Each call executes warming sequence. This sequence consists of all 

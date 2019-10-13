@@ -5,9 +5,11 @@
     * [Overview](Plugin-Overview)
     * [Kotless Config](Kotless-Config)
     * [WebApp Config](WebApp-Config)
+    * [Extensions Config](Extensions-Config)
     * [Tasks](Tasks)
 * DSL
     * [Overview](DSL-Overview)
     * [HTTP API](HTTP-API)
+    * [Events API](Events-API)
     * [Lifecycle API](Lifecycle-API)
     * [Permissions API](Permissions-API)

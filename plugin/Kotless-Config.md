@@ -7,9 +7,9 @@ Here is a simple snippet of the whole configuration:
 ```kotlin
 config {
     bucket = "kotless.s3.example.com"
-    resourcePrefix = "dev-"
+    prefix = "dev"
 
-    workDirectory = File(project.projectDir, "src/main/static")
+    workDirectory = file("src/main/static")
     
     terraform {
         profile = "example-profile"
@@ -65,9 +65,9 @@ Here is a simple snippet with a setup of service configuration:
 ```kotlin
 config {
     bucket = "kotless.s3.example.com"
-    resourcePrefix = "dev-"
+    prefix = "dev"
 
-    workDirectory = File(project.projectDir, "src/main/static")
+    workDirectory = file("src/main/static")
 }
 ```
 
@@ -98,3 +98,22 @@ optimization {
     mergeLambda = MergeLambda.All
 }
 ```
+
+#### Lambda AutoWarming Optimization
+
+This optimization sets up a timer that will autowarm lambda, by default each 5 minutes.
+Such an optimization makes cold start less frequent. 
+
+Each timer event executes warming sequence. This sequence triggers `LambdaWarming` objects
+and is described in a Lifecycle API section.
+
+```kotlin
+optimization {
+    //default config
+    autowarm = Autowarm(enable = true, minutes = 5)
+}
+```
+
+Kotless lambdas can be autowarmed. It means, that some scheduler will
+periodically (by default, each 5 minutes) call lambda to be sure, that
+it will not be displaced from hot pool of cloud provider.

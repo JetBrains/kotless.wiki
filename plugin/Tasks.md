@@ -10,6 +10,8 @@ End-user tasks:
    only this task.
 * `plan` - task that "plans" the deployment. The result of this task is a log of changes
    that will be applied to cloud provider (terraform generated)
+* `destroy` - task that "destroys" the deployment. This task destroys all the resources
+create by `deploy` task. By default, task is hidden and can be enabled through extensions.
 
 Service tasks:
 * `generate` - task that generates deployment definition (terraform code) for your application
