@@ -105,7 +105,7 @@ This optimization sets up a timer that will autowarm lambda, by default, each 5 
 Such an optimization makes cold start less frequent. 
 
 Each timer event executes a warming sequence. This sequence triggers `LambdaWarming` objects
-and is described in a Lifecycle API section.
+and is described in a Lifecycle Control section.
 
 ```kotlin
 optimization {

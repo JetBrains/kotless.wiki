@@ -1,8 +1,8 @@
-WebApp configuration in a Kotless gradle plugin defines project-specific 
+Web Application configuration in a Kotless gradle plugin defines project-specific 
 deployment configuration.
 
 
-In WebApp configuration you must set `packages` variable &mdash; it is a set
+In Web Application configuration you must set `packages` variable &mdash; it is a set
 of packages under which Kotless will look for usages of DSL. All other
 usages will be ignored.
 
@@ -13,7 +13,7 @@ It is possible to configure lambda parameters &mdash; you should use `lambda`
 function for it. You can set a timeout of lambda, memory in MB, and autowarm
 configuration.
 
-Here is a simple snippet of the WebApp configuration:
+Here is a simple snippet of the Web Application configuration:
 
 ```kotlin
 webapp {

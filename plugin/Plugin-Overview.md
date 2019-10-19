@@ -15,7 +15,7 @@ Kotless-based application deployment.
 Following configurations are available via the plugin:
 * Kotless config &mdash; configuration of Terraform, its cloud provider, kotless-used buckets,
   and global optimizations;
-* WebApp configs &mdash; configuration of lambdas used in a specific web application, its alias,
+* Web Application configs &mdash; configuration of lambdas used in a specific web application, its alias,
   and deployment parameters;
 * Extensions configs &mdash; configuration that defines different extensions for Kotless pipeline.
   For example, it may enable `destroy` task or add user's Terraform files to deployment code.
