@@ -2,31 +2,31 @@
 
 We use Terraform as a kind of "cloud deployment bytecode" &mdash; it is an intermediate
 representation of Kotless schema for actual deployment. We've chosen Terraform because
-it is mature Infrastructure as a Code tool, which is not constrained to one cloud provider.
+it is a mature *Infrastructure as a Code* tool that is not constrained to a single cloud provider.
 
-Owing to Terraform Kotless may support Azure or Google Cloud in the future without major changes in architecture.
+Because of Terraform, in the future Kotless may support Azure or Google Cloud without major changes in the architecture.
 
 ### Will you support *cloud-name*?
 
-Right now, Kotless supports only AWS deployments. Nevertheless, we consider support
-of other cloud providers. File issue at project or upvote existing, and we will make
-our best to support cloud provider you need.
+Right now, Kotless only supports AWS deployments. Nevertheless, we also consider supporting
+other cloud providers. File an issue or upvote an already existing one, and we will try
+our best to support the cloud provider you need.
 
 ### Will you support *aws-functionality-name*?
 
-First of all, take a look at our roadmap. Probably, we already consider implementation
-of functionality you need in later versions. 
+First of all, take a look at our roadmap. Probably, we are already considering the implementation
+of the functionality you need in later versions. 
 
-You don't see it in a roadmap? Don't hesitate to file us issue, but note &mdash; Kotless is not aiming to support
-all possible functionality of AWS or other cloud provider. Our goal is to create simple, but yet powerful 
-interface to cloud. So, if we consider requested functionality excessive, we may reject it.
+Don't see it in a roadmap? Don't hesitate to file us an issue, but note &mdash; Kotless is not aiming to support
+the entire functionality of AWS or other cloud providers. Our goal is to create a simple yet powerful 
+interface for a cloud. Thus, if we consider requested functionality excessive, we may reject it.
 
 ### Why is it so slow/fast/ordinary?
 We are doing all we can to provide the best possible performance of Kotless-based lambdas.
 
-Already now, Kotless lambdas are autowarmed. You may also use different generation optimizations
+Kotless lamdas are already are autowarmed. You may also use different generation optimizations
 to make them even faster.
 
-Nevertheless, well-known problem of cold starts is still here. So, some time you lambdas
-may take time to bootstrap. In case you suffer from cold starts problem and nothing helps &mdash; don't
-hesitate to file us issue.
+Nevertheless, a well-known problem of cold starts is still present. So sometimes your lambdas may take 
+some time to start. In case you suffer from the cold starts problem and nothing helps &mdash; don't
+hesitate to file us an issue.
