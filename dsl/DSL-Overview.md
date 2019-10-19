@@ -2,10 +2,10 @@ Kotless DSL is a set of interfaces to various subsystems helping you
 to build your serverless application.
 
 It includes:
-* HTTP API - DSL to create HTTP-based applications
-* Events API - annotations to subscribe to events
-* Lifecycle API - interfaces to control and extend lambda lifecycle
-* Permissions API - annotations to grant permissions to resources in a declarative way
+* HTTP API &mdash; DSL to create HTTP-based applications
+* Events API &mdash; annotations to subscribe to events
+* Lifecycle API &mdash; interfaces to control and extend lambda lifecycle
+* Permissions API &mdash; annotations to grant permissions to resources in a declarative way
 
 Kotless DSL is used during preprocessing and in a runtime. For example, HTTP API
 contains `@Get` annotation which will be used in a preprocessing time to generate HTTP routes

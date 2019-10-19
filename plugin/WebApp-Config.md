@@ -2,14 +2,14 @@ WebApp configuration in a Kotless gradle plugin defines project-specific
 deployment configuration.
 
 
-In WebApp configuration you must set `packages` variable -- it is a set
+In WebApp configuration you must set `packages` variable &mdash; it is a set
 of packages under which Kotless will look for usages of DSL. All other
 usages will be ignored.
 
-You may set `route53` variable -- it defines a Route53 alias for your
+You may set `route53` variable &mdash; it defines a Route53 alias for your
 application. You will need an ACM certificate in us-east-1 to create it.
 
-It is possible to configure lambda parameters -- you should use `lambda`
+It is possible to configure lambda parameters &mdash; you should use `lambda`
 function for it. You can set timeout of lambda, memory in MB and autowarm
 configuration.
 

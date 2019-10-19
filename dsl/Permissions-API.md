@@ -43,5 +43,5 @@ Batch operations included in the same group with single call operations.
 
 Permissions were grouped due to two reasons. First of all, we wanted to abstract
 permissions from specific cloud provider. Secondly, permissions in AWS (and in other
-cloud providers) are very complex - we wanted to hide this complexity from the end
+cloud providers) are very complex &mdash; we wanted to hide this complexity from the end
 user, so we sacrificed granularity to simplicity.

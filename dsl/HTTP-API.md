@@ -21,7 +21,7 @@ primitive types, will be done automatically. Also, you can [extend
 deserialization](#Serialization) to support non-primitive types as function parameters.
 
 Serialization of the result also will be done automatically. Nevertheless, it is
-possible to return data as `HttpResponse` -- in this case no serialization will 
+possible to return data as `HttpResponse` &mdash; in this case no serialization will 
 be performed.
 
 Here is the simple snippet of dynamic `Get` route: 
@@ -106,7 +106,7 @@ object EntityConversionService: ConversionService {
 
 Kotless provides extension functions to create links (href-s) to Kotless-based routes.
 
-Basically, there are two types of such links - base links, without any parameters and
+Basically, there are two types of such links &mdash; base links, without any parameters and
 prepared links with parameters already embedded in a link itself.
 
 Here is the simple snippet creating base and prepared link (pretend that exists annotated

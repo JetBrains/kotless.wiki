@@ -1,26 +1,26 @@
-In this short tutorial we will overview all steps of Kotless-based application creation. 
+In this short tutorial we will overview the steps of creating a Kotless-based application. 
 
 ### Preliminaries
 
-To use Kotless in you project you will need:
-* Route53 DNS zone to create DNS name for application
+To use Kotless in your project you need:
+* Route53 DNS zone to create DNS name for the application
 * S3 bucket to store kotless-related artifacts
 * ACM certificate for DNS name at US-EAST-1
 
 ### Setting up Gradle project
 
-First of all, you will need to set up Gradle for your project. Kotless uses Gradle tasks
-to prepare deployment environment, generate deployment code, prepare lambda JAR and deploy
+First of all, you need to set up Gradle for your project. Kotless uses Gradle tasks
+to prepare deployment environment, generate deployment code, prepare jar and deploy
 it to cloud provider.
 
-You will need to apply a plugin to project at `build.gradle.kts`:
+You need to apply a plugin to project at `build.gradle.kts`:
 
 ```kotlin
 id("io.kotless") version "0.1.1" apply true
 ```
 
-To use Kotless DSL in project you will need to set up a maven repository with DSL and
-add needed dependency:
+To use Kotless DSL in a project you need to set up a maven repository with DSL and add 
+the necessary dependency:
 
 ```kotlin
 repositories {
@@ -31,7 +31,7 @@ dependencies {
 }
 ```
 
-Now you will need to set up Kotless. Here is a simple configuration with comments:
+Next, you need to set up Kotless. Here is a simple configuration with comments:
 
 ```kotlin
 kotless {
@@ -69,11 +69,11 @@ kotless {
 
 Let's write your first dynamic route. 
 
-In Kotless terminology "dynamic route" is an HTTP route processed by a lambda. 
-On the contrary, "static route" is an HTTP route mapped to S3 object. 
+In Kotless terminology, "dynamic route" is an HTTP route processed by a lambda. 
+On the contrary, "static route" is an HTTP route mapped to an S3 object. 
 
-Creating of dynamic route is relatively simple. This code snippet will
-create route at HTTP path `/` which will print "Hello world!"
+Creating dynamic route is relatively simple. This code snippet will
+create a route at HTTP path `/`, which will print "Hello world!"
 
 ```kotlin
 @Get("/")
@@ -82,17 +82,17 @@ fun root(): String {
 }
 ```
 
-Note, that dynamic route function may have parameters. Parameters will be taken from
-URL and body (if presented) and deserialized to parameters of function. Moreover, the
-result of function also will be serialized to HTTP response automatically. 
+Note that dynamic route function may have parameters. Parameters will be taken from
+the URL and body (if presented) and deserialized into the parameters of function. Moreover, the
+result of function will also be serialized to HTTP response automatically. 
 
-In case you will need a full control on the HTTP response you may return `HttpResponse` object,
+In case you need a full control of the HTTP response you may return `HttpResponse` object,
 which will be passed to ApiGateway without any changes.
 
 ### Adding statics to your application
 
-Most of the real world applications contain static resources, e.g. CSS and JS files. It is a very wasteful
-spending of resources to serve static resources with lambdas. So, Kotless proposes solution --
+Most of the real-world applications contain static resources, e.g. CSS and JS files. Serving static 
+resources with lambdas is a very wasteful spending of resources, so Kotless proposes a solution  &mdash; 
 static resources mapped directly to S3.
 
 This code snippet will create route at HTTP path `/file.css` with file `example.css`
@@ -102,17 +102,17 @@ This code snippet will create route at HTTP path `/file.css` with file `example.
 val exampleCss = File("example.css")
 ```
 
-Note, that file will be resolved against `workingDir` set in Gradle configuration
+Note that the file will be resolved against `workingDir` set in Gradle configuration.
 
 ### Deploying application to AWS
 
-At the end you will need to deploy you Kotless-based application to AWS. Check, that
-you have fulfilled all the preliminaries and execute task `deploy` in Gradle.
+Finally, you need to deploy your Kotless-based application to AWS. Check that
+fulfilled all the preliminary conditions and execute `deploy` task in Gradle.
 
-Kotless will download Terraform, generate deployment code, pack lambda and, at the end,
-will deploy application to AWS. 
+Kotless will download Terraform, generate deployment code, pack lambda, and, at the end,
+deploy the application to AWS. 
 
-At the moment deploy is done your application will start serving requests at the
+As soon as the deployment is completed, your application will start serving requests at the
 Route53 DNS name you have assigned to it. 
 
 
