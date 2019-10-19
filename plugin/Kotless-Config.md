@@ -1,7 +1,7 @@
-Kotless configuration of Gradle plugin consists of a few globally applied parts:
-* Terraform configuration
-* Kotless service configuration
-* Optimization configuration
+Kotless configuration of a Gradle plugin consists of a few globally applied parts:
+* Terraform configuration;
+* Kotless service configuration;
+* Optimization configuration.
 
 Here is a simple snippet of the whole configuration:
 ```kotlin
@@ -22,12 +22,12 @@ config {
 }
 ```
 
-We will take a look at parts of this configuration one by one.
+Let us take a look at the items of this configuration one by one.
 
 ### Terraform configuration
 
-In a `terraform` configuration you can set up version of Terraform used, it's
-AWS provider and bucket for `tfstate`.
+In a `terraform` configuration you can set up a version of Terraform used, its
+AWS provider, and a bucket for `tfstate`.
 
 You will need to set up `region` and `profile` &mdash; region for deployment
 and local profile used for it accordingly.
@@ -43,21 +43,21 @@ terraform {
 }
 ```
 
-Note, that needed version of Terraform will be downloaded automatically.
+Note that the necessary version of Terraform will be downloaded automatically.
 
 ### Kotless service configuration
 
-Kotless service configuration is a set of directories, S3 bucket and few values
+Kotless service configuration is a set of directories, S3 bucket, and several values
 used by Kotless to deploy your application.
 
-You will need to set up `bucket` &mdash; it is a name of bucket that Kotless will use to 
-store all files. For example, it will store there packed jars and static files.
+You will need to set up `bucket` &mdash; it is a name of a bucket that Kotless will use to 
+store all files. For example, it will store packed jars and static files there.
 
-You can set `resource-prefix` variable &mdash; it is a prefix  with which all created 
-in a cloud resources will be prepended. `resource-prefix` can be used to deploy few
+You can set `prefix` variable &mdash; it is a prefix  with which all resources 
+created in a cloud will be prepended. `prefix` can be used to deploy several
 environments of one application.
 
-Probably, you will need to change `workDirectory` variable &mdash; it is a folder, that
+You will probably need to change `workDirectory` variable &mdash; it is a folder that
 Kotless will use as a root to resolve all static route files.
 
 Here is a simple snippet with a setup of service configuration:
@@ -71,8 +71,8 @@ config {
 }
 ```
 
-Note, that `bucket` value will be used for Terraform state, if it is not set explicitly
-in a Terraform configuration.
+Note that `bucket` value will be used for Terraform state, if it is not set explicitly
+in the Terraform configuration.
 
 ### Optimization configuration
 
@@ -82,16 +82,16 @@ There are plenty of optimizations that are embedded in a Kotless synthesizer and
 Some of them can be configured to align with you needs.
 
 #### Lambda Merge Optimization
-Optimization defines if different lambdas should be merged into one and when.
+This optimization defines if different lambdas should be merged into one and when.
 
-Basically, lambda serving few endpoints is more likely to be warm.
+Basically lambda serving several endpoints is more likely to be warm.
 
 There are 3 levels of merge optimization:
-* None &mdash; lambdas will never be merged
-* PerPermissions &mdash; lambdas will be merged, if they have equal permissions
-* All &mdash; all lambdas in context are merged in one
+* None &mdash; lambdas will never be merged;
+* PerPermissions &mdash; lambdas will be merged, if they have equal permissions;
+* All &mdash; all lambdas in context are merged into one.
 
-Here is a simple snipped of optimization configuration:
+Here is a simple snippet of optimization configuration:
 
 ```kotlin
 optimization {
@@ -101,10 +101,10 @@ optimization {
 
 #### Lambda AutoWarming Optimization
 
-This optimization sets up a timer that will autowarm lambda, by default each 5 minutes.
+This optimization sets up a timer that will autowarm lambda, by default, each 5 minutes.
 Such an optimization makes cold start less frequent. 
 
-Each timer event executes warming sequence. This sequence triggers `LambdaWarming` objects
+Each timer event executes a warming sequence. This sequence triggers `LambdaWarming` objects
 and is described in a Lifecycle API section.
 
 ```kotlin
@@ -114,6 +114,6 @@ optimization {
 }
 ```
 
-Kotless lambdas can be autowarmed. It means, that some scheduler will
-periodically (by default, each 5 minutes) call lambda to be sure, that
-it will not be displaced from hot pool of cloud provider.
+Kotless lambdas can be autowarmed. It means that some scheduler will
+periodically (by default, each 5 minutes) call lambda to make sure that
+it will not be displaced from the hot pool of cloud provider.
