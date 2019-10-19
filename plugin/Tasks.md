@@ -9,12 +9,12 @@ End-user tasks:
    Task will call all other needed tasks by dependencies, and most of the time you should use
    only this task.
 * `plan` &mdash; task that "plans" the deployment. The result of this task is a log of changes
-   that will be applied to cloud provider (terraform generated)
+   that will be applied to cloud provider (Terraform generated)
 * `destroy` &mdash; task that "destroys" the deployment. This task destroys all the resources
 create by `deploy` task. By default, task is hidden and can be enabled through extensions.
 
 Service tasks:
-* `generate` &mdash; task that generates deployment definition (terraform code) for your application
-* `init` &mdash; task that performs `terraform init` on generated terraform code
-* `download_terraform` &mdash; task that downloads required version of terraform from HashiCorp site
+* `generate` &mdash; task that generates deployment definition (Terraform code) for your application
+* `init` &mdash; task that performs `terraform init` on generated Terraform code
+* `download_terraform` &mdash; task that downloads required version of Terraform from HashiCorp site
 

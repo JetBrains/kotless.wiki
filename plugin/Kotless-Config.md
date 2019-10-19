@@ -32,7 +32,7 @@ AWS provider and bucket for `tfstate`.
 You will need to set up `region` and `profile` &mdash; region for deployment
 and local profile used for it accordingly.
 
-Here is the simplest possible snippet with a setup of terraform configuration:
+Here is the simplest possible snippet with a setup of Terraform configuration:
 
 ```kotlin
 terraform {
@@ -43,7 +43,7 @@ terraform {
 }
 ```
 
-Note, that needed version of terraform will be downloaded automatically.
+Note, that needed version of Terraform will be downloaded automatically.
 
 ### Kotless service configuration
 
@@ -71,8 +71,8 @@ config {
 }
 ```
 
-Note, that `bucket` value will be used for terraform state, if it is not set explicitly
-in a terraform configuration.
+Note, that `bucket` value will be used for Terraform state, if it is not set explicitly
+in a Terraform configuration.
 
 ### Optimization configuration
 
