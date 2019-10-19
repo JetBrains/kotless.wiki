@@ -3,9 +3,11 @@ In this short tutorial we will overview the steps of creating a Kotless-based ap
 ### Preliminaries
 
 To use Kotless in your project you need:
+* Kotlin version 1.3.50+
+* Administrative access to AWS account (e.g. profile in `.aws/.credentials`)
 * Route53 DNS zone to create DNS name for the application
 * S3 bucket to store kotless-related artifacts
-* ACM certificate for DNS name at US-EAST-1
+* ACM certificate for DNS name at US-EAST-1 (N. Virginia)
 
 ### Setting up Gradle project
 
