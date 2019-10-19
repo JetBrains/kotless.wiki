@@ -10,10 +10,10 @@ You may set `route53` variable &mdash; it defines a Route53 alias for your
 application. You will need an ACM certificate in us-east-1 to create it.
 
 It is possible to configure lambda parameters &mdash; you should use `lambda`
-function for it. You can set timeout of lambda, memory in MB and autowarm
+function for it. You can set a timeout of lambda, memory in MB, and autowarm
 configuration.
 
-Here is the simple snippet of the webapp configuration:
+Here is a simple snippet of the WebApp configuration:
 
 ```kotlin
 webapp {

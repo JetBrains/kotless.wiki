@@ -53,7 +53,7 @@ used by Kotless to deploy your application.
 You will need to set up `bucket` &mdash; it is a name of a bucket that Kotless will use to 
 store all files. For example, it will store packed jars and static files there.
 
-You can set `prefix` variable &mdash; it is a prefix  with which all resources 
+You can set `prefix` variable &mdash; it is a prefix with which all resources 
 created in a cloud will be prepended. `prefix` can be used to deploy several
 environments of one application.
 
@@ -115,5 +115,5 @@ optimization {
 ```
 
 Kotless lambdas can be autowarmed. It means that some scheduler will
-periodically (by default, each 5 minutes) call lambda to make sure that
+periodically (by default, each 5 minutes) call lambda to make sure
 it will not be displaced from the hot pool of cloud provider.

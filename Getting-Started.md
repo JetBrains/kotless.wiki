@@ -10,7 +10,7 @@ To use Kotless in your project you need:
 ### Setting up Gradle project
 
 First of all, you need to set up Gradle for your project. Kotless uses Gradle tasks
-to prepare deployment environment, generate deployment code, prepare jar and deploy
+to prepare deployment environment, generate deployment code, prepare a jar and deploy
 it to cloud provider.
 
 You need to apply a plugin to project at `build.gradle.kts`:
