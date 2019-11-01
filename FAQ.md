@@ -12,6 +12,15 @@ Right now, Kotless only supports AWS deployments. Nevertheless, we also consider
 other cloud providers. File an issue or upvote an already existing one, and we will try
 our best to support the cloud provider you need.
 
+### Will you support *framework-name*?
+
+Kotless already supports Ktor as an external DSL for generation of serverless
+deployments. We may support other frameworks, but only in case those frameworks
+are able to express the whole bunch functionality Kotless provides.
+
+Don't hesitate to file an issue on support of your favourite framework and we 
+discuss possibility of its support.
+
 ### Will you support *aws-functionality-name*?
 
 First of all, take a look at our roadmap. Probably, we are already considering the implementation

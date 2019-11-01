@@ -43,9 +43,6 @@ kotless {
         //prefix that will be added to all resources created in AWS
         prefix = "dev"
 
-        //directory against which @StaticGet annotated files are resolved
-        workDirectory = file("src/main/static")
-
         terraform {
             profile = "example-profile"
             region = "us-east-1"
