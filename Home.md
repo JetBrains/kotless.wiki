@@ -12,4 +12,4 @@ Kotless Wiki overviews all the main parts of the framework.
 
 First of all, you may want to take a look at the [Getting Started page](Getting-Started).
 
-Once you've grabbed the basics, take a deep dive into [DSL](DSL-Overview) and [Plugin](Plugin-Overview).
+Once you've grabbed the basics, take a deep dive into [DSLs](DSL-Overview) and [Plugin](Plugin-Overview).

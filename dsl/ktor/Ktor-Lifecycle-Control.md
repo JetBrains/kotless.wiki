@@ -1,0 +1,37 @@
+Ktor DSL provides an event to control and extend lambda lifecycle.
+It includes extension points for warming and initialization sequences.
+
+### Warming
+
+Kotless' lambdas can be autowarmed. It means that some scheduler will
+periodically (by default, each 5 minutes) call lambda to make sure
+it will not be displaced from the hot pool of cloud provider.
+
+Each call trigger `LambdaWarming` event.
+
+Here is a simple snippet of HTTP connection warming:
+
+```kotlin
+app.events {
+    subscribe(LambdaWarming) {
+        Database.sendHeartBeat()
+    }
+}
+```
+
+### Initialization
+
+On the first call (or during the first warm-up) Ktor will perform the initialization.
+
+After the initialization a `ApplicationStarted` event will be triggered.
+
+Here is a simple snippet of Database initialziation:
+
+```kotlin
+app.events {
+    subscribe(ApplicationStarted) {
+        Database.init()
+    }
+}
+```
+

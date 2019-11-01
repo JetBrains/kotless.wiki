@@ -1,16 +1,7 @@
-Kotless DSL is a set of interfaces to various subsystems helping you
-to build your serverless application.
+Domain Specific Languages used by Kotless provide a way of defining serverless applications. 
 
-It includes:
-* HTTP API &mdash; DSL to create HTTP-based applications;
-* Events API &mdash; annotations to subscribe to events;
-* Lifecycle Control &mdash; interfaces to control and extend lambda lifecycle;
-* Permissions Granting &mdash; annotations to grant permissions to resources in a declarative way.
+Right now, there are two DSLs supported:
+* **Planned for 0.1.2 version:** Ktor DSL &mdash; Ktor engine that will be introspected by Kotless. You will use standard Ktor syntax and Kotless will generate deployment for it.
+* Kotless DSL &mdash; Kotless own DSL that provides annotations to declare routing, scheduled events, etc.
 
-Kotless DSL is used during preprocessing and in runtime. For example, HTTP API
-contains `@Get` annotation that will be used in a preprocessing stage to generate HTTP routes
-deployment description and in runtime to dispatch requests to it.
-
-Number of provided APIs will continue to grow with the growth of Kotless itself. Furthermore, each
-API may grow to support more use cases.
-
+We propose to use Ktor DSL in case you are already familiar with this framework or get used to function-based declaration of routing. In case you like annotation APIs more &mdash; use Kotless DSL.
