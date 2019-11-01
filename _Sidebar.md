@@ -11,6 +11,7 @@
         * [HTTP API](Ktor-HTTP-API)
         * [Lifecycle Control](Ktor-Lifecycle-Control)
         * [Permissions Granting](Permissions-Granting)
+        * [Local Run](Ktor-Local)
     * [Kotless DSL](Kotless-DSL-Overview)
         * [HTTP API](Kotless-HTTP-API)
         * [Events API](Kotless-Events-API)
