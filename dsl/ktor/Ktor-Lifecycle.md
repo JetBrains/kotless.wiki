@@ -1,5 +1,5 @@
 Ktor DSL provides an event to control and extend lambda lifecycle.
-It includes extension points for warming and initialization sequences.
+It includes events for warming and initialization of application.
 
 ### Warming
 
@@ -9,7 +9,8 @@ it will not be displaced from the hot pool of cloud provider.
 
 Each call trigger `LambdaWarming` event.
 
-Here is a simple snippet of HTTP connection warming:
+Here is a simple snippet of HTTP connection warming subscribed to this 
+event:
 
 ```kotlin
 app.events {
@@ -23,9 +24,9 @@ app.events {
 
 On the first call (or during the first warm-up) Ktor will perform the initialization.
 
-After the initialization a `ApplicationStarted` event will be triggered.
+After the initialization an `ApplicationStarted` event will be triggered.
 
-Here is a simple snippet of Database initialziation:
+Here is a simple snippet of Database initialization:
 
 ```kotlin
 app.events {

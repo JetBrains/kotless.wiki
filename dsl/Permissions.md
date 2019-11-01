@@ -1,5 +1,5 @@
-Kotless and Ktor DSL both provide annotations to bind access to objects in your code
-with permissions granting on the side of the cloud provider.
+Both Kotless and Ktor DSL both provide annotations to bind access to objects in 
+your code with permissions granting on the side of the cloud provider.
 
 ### Resource annotations
 
