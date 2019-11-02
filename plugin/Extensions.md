@@ -13,19 +13,22 @@ Also, via Extensions API, you can enable `destroy` task in Gradle. It is hidden 
 for safety reasons.
 
 ```kotlin
-extensions {
-    local {
-        //rewrite default local port
-        port = 9090
-    }
-
-    terraform {
-        //Enable back Destroy task
-        allowDestroy = true
-
-        files {
-            // Add a file to deployment code
-            add(file("src/main/tf/extensions.tf"))
+kotless {
+    //<...> &mdash; Kotless config and Web Application config
+    extensions {
+        local {
+            //rewrite default local port
+            port = 9090
+        }
+    
+        terraform {
+            //Enable back Destroy task
+            allowDestroy = true
+    
+            files {
+                // Add a file to deployment code
+                add(file("src/main/tf/extensions.tf"))
+            }
         }
     }
 }

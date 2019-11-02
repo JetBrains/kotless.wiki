@@ -23,6 +23,7 @@ config {
     optimization {
         mergeLambda = MergeLambda.All
     }
+    //<...> &mdash; Web Application config and Extensions Config
 }
 ```
 

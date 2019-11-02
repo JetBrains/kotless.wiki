@@ -14,18 +14,22 @@ and set the packages that will be used by Kotless during introspection.
 Here is a simple snippet of the Web Application configuration:
 
 ```kotlin
-webapp {
-    packages = setOf("org.example.kotless")
-    route53 = Route53("kotless", "example.com")
-    lambda {
-        timeoutSec = 300
-        memoryMb = 512
+kotless {
+    //<...> &mdash; Web Application config
+    webapp {
+        route53 = Route53("kotless", "example.com")
 
-        //needed only for Kotless DSL
-        kotless {
-            //Define packages in which scan for routes should be performed
-            packages = setOf("io.kotless.examples")
+        lambda {
+            timeoutSec = 300
+            memoryMb = 512
+    
+            //needed only for Kotless DSL
+            kotless {
+                //Define packages in which scan for routes should be performed
+                packages = setOf("io.kotless.examples")
+            }
         }
     }
+    //<...> &mdash; Extension config
 }
 ```

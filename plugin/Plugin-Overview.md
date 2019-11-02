@@ -23,24 +23,27 @@ Following configurations are available via the plugin:
 
 Here is a simple snippet of the whole configuration:
 ```kotlin
-config {
-    //see details in a Kotless Configuration docs
-    bucket = "kotless.s3.example.com"
-
-    dsl {
-        type = DSLType.Kotless
-        //or for Ktor
-        //type = DSLType.Ktor
-    }
-
-    terraform {
-        profile = "example-profile"
-        region = "us-east-1"
-    }
+kotless {
+    config {
+        //see details in a Kotless Configuration docs
+        bucket = "kotless.s3.example.com"
     
-    optimization {
-        mergeLambda = MergeLambda.All
+        dsl {
+            type = DSLType.Kotless
+            //or for Ktor
+            //type = DSLType.Ktor
+        }
+    
+        terraform {
+            profile = "example-profile"
+            region = "us-east-1"
+        }
+        
+        optimization {
+            mergeLambda = MergeLambda.All
+        }
     }
+
     
     //see details in a WebApp Configuration docs
     webapp {
@@ -55,6 +58,13 @@ config {
                 //Define packages in which scan for routes should be performed
                 packages = setOf("io.kotless.examples")
             }
+        }
+    }
+
+    extensions {
+        local {
+            //rewrite default local port
+            port = 9090
         }
     }
 }
