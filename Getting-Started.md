@@ -1,5 +1,8 @@
 In this short tutorial we will overview the steps of creating a Kotless-based application. 
 
+We will use Kotless DSL for demonstration purposes. Still, Ktor DSL differences will be 
+mentioned.
+
 ### Preliminaries
 
 To use Kotless in your project you need:
@@ -18,7 +21,7 @@ it to cloud provider.
 You need to apply a plugin to project at `build.gradle.kts`:
 
 ```kotlin
-id("io.kotless") version "0.1.1" apply true
+id("io.kotless") version "0.1.2" apply true
 ```
 
 To use Kotless DSL in a project you need to set up a maven repository with DSL and add 
@@ -29,7 +32,9 @@ repositories {
     jcenter()
 }
 dependencies {
-    implementation("io.kotless", "lang", "0.1.1")
+    implementation("io.kotless", "lang", "0.1.2")
+    //or for Ktor
+    //implementation("io.kotless", "ktor-lang", "0.1.2")
 }
 ```
 
@@ -40,8 +45,12 @@ kotless {
     config {
         //bucket that kotless will use to store its artifacts
         bucket = "kotless-example-bucket"
-        //prefix that will be added to all resources created in AWS
-        prefix = "dev"
+
+        dsl {
+            type = DSLType.Kotless
+            //or for Ktor
+            //type = DSLType.Ktor
+        }
 
         terraform {
             profile = "example-profile"
@@ -50,16 +59,17 @@ kotless {
     }
     //webapp for this gradle project
     webapp {
-        //configuration of lambda created
-        lambda {
-            memoryMb = 1024
-            timeoutSec = 120
-        }
-
-        //packages in which kotless should search for code
-        packages = setOf("org.example.kotless")
         //route53 alias for deployed application
         route53 = Route53("kotless", "example.org")
+
+        //configuration of lambda created
+        lambda {            
+            //needed only for Kotless DSL
+            kotless {
+                //Define packages in which scan for routes should be performed
+                packages = setOf("io.kotless.examples")
+            }
+        }
     }
 }
 ```
@@ -88,6 +98,19 @@ result of function will also be serialized to HTTP response automatically.
 In case you need a full control of the HTTP response you may return `HttpResponse` object,
 which will be passed to ApiGateway without any changes.
 
+For Ktor dynamic route equivalent is `routing`. Here is a simple example:
+```kotlin
+class Server : Kotless() {
+    override fun prepare(app: Application) {
+        app.routing {
+            get("/") {
+                call.respondText { "Hello World!" }
+            }
+        }
+    }
+}
+``` 
+
 ### Adding statics to your application
 
 Most of the real-world applications contain static resources, e.g. CSS and JS files. Serving static 
@@ -102,6 +125,20 @@ val exampleCss = File("example.css")
 ```
 
 Note that the file will be resolved against `workingDir` set in Gradle configuration.
+
+
+For Ktor static route equivalent is static feature in `routing`. Here is a simple example:
+```kotlin
+class Server : Kotless() {
+    override fun prepare(app: Application) {
+        app.routing {
+            static {
+                file("file.css", "example.css")
+            }
+        }
+    }
+}
+``` 
 
 ### Deploying application to AWS
 
