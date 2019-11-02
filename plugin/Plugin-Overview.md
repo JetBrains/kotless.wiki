@@ -24,8 +24,8 @@ Following configurations are available via the plugin:
 Here is a simple snippet of the whole configuration:
 ```kotlin
 kotless {
+    //see details in a Plugin/Kotless Configuration
     config {
-        //see details in a Kotless Configuration docs
         bucket = "kotless.s3.example.com"
     
         dsl {
@@ -45,7 +45,7 @@ kotless {
     }
 
     
-    //see details in a WebApp Configuration docs
+    //see details in a Plugin/Web Application Configuration
     webapp {
         route53 = Route53("kotless", "example.com")
         
@@ -61,6 +61,7 @@ kotless {
         }
     }
 
+    //see details in a Plugin/Extensions
     extensions {
         local {
             //rewrite default local port
