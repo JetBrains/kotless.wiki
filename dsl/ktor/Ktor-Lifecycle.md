@@ -5,9 +5,9 @@ It includes events for warming and initialization of application.
 
 Kotless' lambdas can be autowarmed. It means that some scheduler will
 periodically (by default, each 5 minutes) call lambda to make sure
-it will not be displaced from the hot pool of cloud provider.
+it will not be displaced from the hot pool of the cloud provider.
 
-Each call trigger `LambdaWarming` event.
+Each call triggers the `LambdaWarming` event.
 
 Here is a simple snippet of HTTP connection warming subscribed to this 
 event:
@@ -24,7 +24,7 @@ app.events {
 
 On the first call (or during the first warm-up) Ktor will perform the initialization.
 
-After the initialization an `ApplicationStarted` event will be triggered.
+After the initialization, an `ApplicationStarted` event will be triggered.
 
 Here is a simple snippet of Database initialization:
 

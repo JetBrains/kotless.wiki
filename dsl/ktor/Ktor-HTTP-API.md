@@ -1,7 +1,7 @@
 Ktor DSL uses standard Ktor routing and static feature to define
 HTTP API.
 
-Note, that it is required for those routes to be compile-time constant.
+Note that it is required for those routes to be compile-time constant.
 
 The entrypoint of Ktor application is a class implementing `io.kotless.dsl.ktor.Kotless` 
 abstract class. You'll just need to override its `prepare` method with necessary configuration:

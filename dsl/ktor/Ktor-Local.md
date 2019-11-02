@@ -1,9 +1,9 @@
-Ktor DSL supports local run of application.
+Ktor DSL supports the local run of the application.
 
-It means that application may be ran via `local` task in Gradle. It
-will use Netty Ktor engine and start by default on port `8080`.
+It means that the application may be run via a `local` task in Gradle.
+It will use Netty Ktor engine and start on port `8080` by default.
 
-You may set configuration of local run in a configuration of plugin
+You may set the configuration of local run in a configuration of plugin
 extensions:
 
 ```kotlin
@@ -15,6 +15,6 @@ extensions {
 }
 ```
  
-Note, that local run will not spin up any AWS replacement
-environment. So, in case your application uses other than ApiGateway 
-AWS services  &mdash; you will still need to deploy it to AWS to run.
+Note that local run will not spin up any AWS replacement
+environment. So, in case your application uses any AWS services 
+other than ApiGateway  &mdash; you will still need to deploy it to AWS to run.
