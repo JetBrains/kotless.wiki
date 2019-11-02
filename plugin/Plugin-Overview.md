@@ -5,7 +5,8 @@ The plugin defines several tasks to deploy Kotless-based application:
 * `generate` &mdash; generates Terraform code from Kotlin code written using Kotless DSL;
 * `plan` &mdash; executes `plan` Terraform operation on generated Terraform code;
 * `deploy` &mdash; executes `apply` Terraform operation on generated Terraform code;
-* `destroy` &mdash; executes `destroy` Terraform operation, if enabled in `extensions`.
+* `destroy` &mdash; executes `destroy` Terraform operation, if enabled in `extensions`;
+* `local` &mdash;  runs application locally, if Ktor DSL is used.
 
 Note that actual lambdas jars are prepared using `shadowJar` plugin.
 
@@ -25,10 +26,13 @@ Here is a simple snippet of the whole configuration:
 config {
     //see details in a Kotless Configuration docs
     bucket = "kotless.s3.example.com"
-    prefix = "dev"
 
-    workDirectory = file("src/main/static")
-    
+    dsl {
+        type = DSLType.Kotless
+        //or for Ktor
+        //type = DSLType.Ktor
+    }
+
     terraform {
         profile = "example-profile"
         region = "us-east-1"
@@ -40,11 +44,17 @@ config {
     
     //see details in a WebApp Configuration docs
     webapp {
-        packages = setOf("org.example.kotless")
         route53 = Route53("kotless", "example.com")
+        
         lambda {
             timeoutSec = 300
             memoryMb = 512
+
+            //needed only for Kotless DSL
+            kotless {
+                //Define packages in which scan for routes should be performed
+                packages = setOf("io.kotless.examples")
+            }
         }
     }
 }

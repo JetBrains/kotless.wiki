@@ -9,8 +9,12 @@ config {
     bucket = "kotless.s3.example.com"
     prefix = "dev"
 
-    workDirectory = file("src/main/static")
-    
+    dsl {
+        type = DSLType.Kotless
+        //or for Ktor
+        //type = DSLType.Ktor
+    }
+
     terraform {
         profile = "example-profile"
         region = "us-east-1"
@@ -45,6 +49,15 @@ terraform {
 
 Note that the necessary version of Terraform will be downloaded automatically.
 
+## DSL configuration
+
+In a `dsl` configuration you must define type of DSL used: `DSLType.Kotless` 
+or `DSLType.Ktor`. 
+
+In case of Kotless DSL, you may change `workDirectory` variable &mdash; it is a folder that
+Kotless will use as a root to resolve all static route files. In Ktor DSL it is defined
+via `staticRootFolder` variable in code.
+
 ### Kotless service configuration
 
 Kotless service configuration is a set of directories, S3 bucket, and several values
@@ -57,17 +70,12 @@ You can set `prefix` variable &mdash; it is a prefix with which all resources
 created in a cloud will be prepended. `prefix` can be used to deploy several
 environments of one application.
 
-You will probably need to change `workDirectory` variable &mdash; it is a folder that
-Kotless will use as a root to resolve all static route files.
-
 Here is a simple snippet with a setup of service configuration:
 
 ```kotlin
 config {
     bucket = "kotless.s3.example.com"
     prefix = "dev"
-
-    workDirectory = file("src/main/static")
 }
 ```
 
