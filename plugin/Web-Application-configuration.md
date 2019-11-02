@@ -15,7 +15,7 @@ Here is a simple snippet of the Web Application configuration:
 
 ```kotlin
 kotless {
-    //<...> &mdash; Web Application config
+    //<...> - Web Application config
     webapp {
         route53 = Route53("kotless", "example.com")
 
@@ -30,6 +30,6 @@ kotless {
             }
         }
     }
-    //<...> &mdash; Extension config
+    //<...> - Extension config
 }
 ```

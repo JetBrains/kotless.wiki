@@ -14,7 +14,7 @@ for safety reasons.
 
 ```kotlin
 kotless {
-    //<...> &mdash; Kotless config and Web Application config
+    //<...> - Kotless config and Web Application config
     extensions {
         local {
             //rewrite default local port
