@@ -5,23 +5,25 @@ Kotless configuration of a Gradle plugin consists of a few globally applied part
 
 Here is a simple snippet of the whole configuration:
 ```kotlin
-config {
-    bucket = "kotless.s3.example.com"
-    prefix = "dev"
-
-    dsl {
-        type = DSLType.Kotless
-        //or for Ktor
-        //type = DSLType.Ktor
-    }
-
-    terraform {
-        profile = "example-profile"
-        region = "us-east-1"
-    }
+kotless {
+    config {
+        bucket = "kotless.s3.example.com"
+        prefix = "dev"
     
-    optimization {
-        mergeLambda = MergeLambda.All
+        dsl {
+            type = DSLType.Kotless
+            //or for Ktor
+            //type = DSLType.Ktor
+        }
+    
+        terraform {
+            profile = "example-profile"
+            region = "us-east-1"
+        }
+        
+        optimization {
+            mergeLambda = MergeLambda.All
+        }
     }
     //<...> &mdash; Web Application config and Extensions Config
 }
@@ -59,6 +61,14 @@ In case of Kotless DSL, you may change `workDirectory` variable &mdash; it is a 
 Kotless will use as a root to resolve all static route files. In Ktor DSL it is defined
 via `staticRootFolder` variable in code.
 
+```kotlin
+dsl {
+    type = DSLType.Kotless
+    //or for Ktor
+    //type = DSLType.Ktor
+}
+```
+
 ### Kotless service configuration
 
 Kotless service configuration is a set of directories, S3 bucket, and several values
@@ -77,6 +87,7 @@ Here is a simple snippet with a setup of service configuration:
 config {
     bucket = "kotless.s3.example.com"
     prefix = "dev"
+    //<...>
 }
 ```
 
