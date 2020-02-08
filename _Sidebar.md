@@ -10,10 +10,12 @@
         * [HTTP API](Ktor-HTTP-API)
         * [Lifecycle](Ktor-Lifecycle)
         * [Permissions](Permissions)
-        * [Local Run](Ktor-Local)
+        * [Local Run](Local)
     * [Kotless DSL](Kotless-DSL-Overview)
         * [HTTP API](Kotless-HTTP-API)
         * [Events API](Kotless-Events-API)
         * [Lifecycle](Kotless-Lifecycle)
         * [Permissions](Permissions)
+        * [Local Run](Local)
+
 * [FAQ](FAQ)

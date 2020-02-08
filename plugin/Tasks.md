@@ -12,7 +12,7 @@ End-user tasks:
    that will be applied to the cloud provider (Terraform generated);
 * `destroy` &mdash; task that "destroys" the deployment. This task destroys all the resources
    created by `deploy` task. By default, this task is hidden and can be enabled through extensions.
-* `local` &mdash; task that runs application locally. It will be displayed only if you use Ktor DSL;
+* `local` &mdash; task that runs application locally.
 
 Service tasks:
 * `generate` &mdash; task that generates the deployment definition (Terraform code) for your application;

@@ -6,7 +6,7 @@ The plugin defines several tasks to deploy Kotless-based application:
 * `plan` &mdash; executes `plan` Terraform operation on generated Terraform code;
 * `deploy` &mdash; executes `apply` Terraform operation on generated Terraform code;
 * `destroy` &mdash; executes `destroy` Terraform operation, if enabled in `extensions`;
-* `local` &mdash;  runs application locally, if Ktor DSL is used.
+* `local` &mdash; runs application locally.
 
 Note that actual lambdas jars are prepared using `shadowJar` plugin.
 

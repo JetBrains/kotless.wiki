@@ -7,9 +7,13 @@ mentioned.
 
 To use Kotless in your project you need:
 * Kotlin version 1.3.50+
+
+To deploy application you need:
 * Administrative access to AWS account (e.g. profile in `.aws/.credentials`)
-* Route53 DNS zone to create DNS name for the application
 * S3 bucket to store kotless-related artifacts
+
+If you also need a non-technical name for your application:
+* Route53 DNS zone to create DNS name for the application
 * ACM certificate for DNS name at US-EAST-1 (N. Virginia)
 
 ### Setting up Gradle project
@@ -38,35 +42,31 @@ dependencies {
 }
 ```
 
-Next, you need to set up Kotless. Here is a simple configuration with comments:
+If you don't have AWS account -- stop here. Now you can use `local` task to run application locally and debug it.
+
+If you have AWS account and want to perform real deploy -- let's set up everything for it! It's rather simple:
 
 ```kotlin
 kotless {
     config {
-        //bucket that kotless will use to store its artifacts
-        bucket = "kotless-example-bucket"
-
-        dsl {
-            type = DSLType.Kotless
-            //or for Ktor
-            //type = DSLType.Ktor
-        }
+        bucket = "kotless.s3.example.com"
 
         terraform {
-            profile = "example-profile"
+            profile = "example"
             region = "us-east-1"
         }
     }
-    //webapp for this gradle project
+
     webapp {
-        //route53 alias for deployed application
-        route53 = Route53("kotless", "example.org")
+        //Optional parameter, by default technical name will be generated
+        route53 = Route53("kotless", "example.com")
 
         //configuration of lambda created
         lambda {            
             //needed only for Kotless DSL
             kotless {
                 //Define packages in which scan for routes should be performed
+                //By default, will be set to gradle module group
                 packages = setOf("io.kotless.examples")
             }
         }
@@ -114,7 +114,7 @@ class Server : Kotless() {
 ### Adding statics to your application
 
 Most of the real-world applications contain static resources, e.g. CSS and JS files. Serving static 
-resources with lambdas is a very wasteful spending of resources, so Kotless proposes a solution  &mdash; 
+resources with lambdas is a very wasteful spending of resources, so Kotless proposes a solution &mdash; 
 static resources mapped directly to S3.
 
 This code snippet will create route at HTTP path `/file.css` with file `example.css`
@@ -139,6 +139,13 @@ class Server : Kotless() {
     }
 }
 ``` 
+
+### Running application locally
+
+You may check, that application works as you expect or debug it -- just run it locally.
+
+Execute `local` task in Gradle and Kotless will start HTTP server, AWS emulation (if enabled)
+and cron scheduler to execute your application same as it would be in AWS. 
 
 ### Deploying application to AWS
 
