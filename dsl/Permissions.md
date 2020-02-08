@@ -7,7 +7,7 @@ Resource annotations are, basically, annotations for classes, Kotlin static
 `object`-s, functions, and properties, which state that access to this particular
 element in Kotlin requires permissions to a cloud provider resource stated in the annotation.
 
-Here is a simple code snippet defining Kotlin static `object` that accesses DynamoDB
+Here is a simple code snippet defining Kotlin static `object` that accesses DynamoDB's
 table with resource annotations permitting such access on the AWS side:
 
 ```kotlin

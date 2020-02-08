@@ -3,7 +3,7 @@ All DSLs support the local run of the application.
 It means that the application may be run via a `local` task in Gradle, and will use Netty
 for Ktor DSL and Jetty for Kotless DSL. Application will start on port `8080` by default.
 
-Moreover, Kotless local start may spin up AWS emulation, if you will enable it. Just instantiate
+Moreover, Kotless local start may spin up AWS emulation, if you enable it. Just instantiate
 your AWS Service client using override for Kotless local starts:
 ```kotlin
 val client = AmazonDynamoDBClientBuilder.standard().withKotlessLocal(AwsResource.DynamoDB).build()

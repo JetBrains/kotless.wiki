@@ -18,7 +18,7 @@ Kotless already supports Ktor as an external DSL for generation of serverless
 deployments. We may support other frameworks, but only in case those frameworks
 are able to express the whole bunch functionality Kotless provides.
 
-Don't hesitate to file an issue on support of your favourite framework and we 
+Don't hesitate to file an issue on support of your favourite framework, and we 
 discuss possibility of its support.
 
 ### Will you support *aws-functionality-name*?
