@@ -8,7 +8,8 @@ The plugin defines several tasks to deploy Kotless-based application:
 * `destroy` &mdash; executes `destroy` Terraform operation, if enabled in `extensions`;
 * `local` &mdash; runs application locally.
 
-Note that actual lambdas jars are prepared using `shadowJar` plugin.
+Note that actual lambdas jars are prepared using `shadowJar` plugin. Still, you can
+use custom archive via `setArchiveTask(...)`
 
 Furthermore, Kotless gradle plugin defines certain configurations of 
 Kotless-based application deployment.
@@ -32,6 +33,8 @@ kotless {
             type = DSLType.Kotless
             //or for Ktor
             //type = DSLType.Ktor
+            //or for SpringBoot
+            //type = DSLType.SpringBoot
         }
     
         terraform {

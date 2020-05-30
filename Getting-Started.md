@@ -1,18 +1,18 @@
 In this short tutorial we will overview the steps of creating a Kotless-based application. 
 
-We will use Kotless DSL for demonstration purposes. Still, Ktor DSL differences will be 
+We will use Kotless DSL for demonstration purposes. Still, Ktor and Spring Boot differences will be 
 mentioned.
 
 ### Preliminaries
 
-To use Kotless in your project, you need:
-* Kotlin version 1.3.50+.
+To use Kotless in your project and run it locally, you need:
+* Kotlin version 1.3.72+.
 
 To deploy the application, you need:
 * Administrative access to AWS account (e.g. profile in `.aws/.credentials`);
 * S3 bucket to store Kotless-related artifacts.
 
-If you also need a non-technical name for your application, you need:
+If you also want to set a custom name for your application, you need:
 * Route53 DNS zone to create DNS name for the application;
 * ACM certificate for the DNS name at US-EAST-1 (N. Virginia).
 
@@ -25,7 +25,22 @@ it to cloud provider.
 You need to apply a plugin to project at `build.gradle.kts`:
 
 ```kotlin
-id("io.kotless") version "0.1.2" apply true
+//Imports needed for this example
+import io.kotless.plugin.gradle.dsl.Webapp.Route53
+import io.kotless.plugin.gradle.dsl.kotless
+
+//Group may be used by Kotless DSL to reduce number of introspected classes by package
+//So, don't forget to set it
+group = "org.example"
+version = "0.1.0"
+
+
+plugins {
+    //Version of Kotlin should be 1.3.72+
+    kotlin("jvm") version "1.3.72" apply true
+
+    id("io.kotless") version "0.1.4" apply true
+}
 ```
 
 To use Kotless DSL in a project, you need to set up a maven repository with DSL and add 
@@ -36,15 +51,21 @@ repositories {
     jcenter()
 }
 dependencies {
-    implementation("io.kotless", "lang", "0.1.2")
-    //or for Ktor
-    //implementation("io.kotless", "ktor-lang", "0.1.2")
+    implementation("io.kotless", "lang", "0.1.4")
+
+    //or for Ktor (Note, that Kotless bundles version 1.3.2)
+    //implementation("io.kotless", "ktor-lang", "0.1.4")
+
+    //or for Spring Boot (Note, that Kotless bundles version 2.3.0.RELEASE)
+    //implementation("io.kotless", "spring-boot-lang", "0.1.4")
 }
 ```
 
-If you don't have an AWS account -- stop here. Now you can use `local` task to run the application locally and debug it.
 
-If you have an AWS account and want to perform the real deployment -- let's set up everything for it! It's rather simple:
+If you don't have an AWS account &mdash; stop here. Now you can use `local` task to run the application locally and debug it.
+If you want to continue &mdash; create AWS account following simple [instruction](https://hadihariri.com/2020/05/12/from-zero-to-lamda-with-kotless/) by Hadi Hariri.
+
+If you have an AWS account and want to perform the real deployment &mdash; let's set up everything for it! It's rather simple:
 
 ```kotlin
 kotless {
@@ -60,16 +81,6 @@ kotless {
     webapp {
         //Optional parameter, by default technical name will be generated
         route53 = Route53("kotless", "example.com")
-
-        //configuration of lambda created
-        lambda {            
-            //needed only for Kotless DSL
-            kotless {
-                //Define packages in which scan for routes should be performed
-                //By default, will be set to gradle module group
-                packages = setOf("io.kotless.examples")
-            }
-        }
     }
 }
 ```
@@ -81,14 +92,12 @@ Let's write your first dynamic route.
 In Kotless terminology, a "dynamic route" is an HTTP route processed by a lambda. 
 In contrast with it, a "static route" is an HTTP route mapped to an S3 object. 
 
-Creating dynamic route is relatively simple. This code snippet will
+Creating dynamic route is relatively simple. This code snippet for **Kotless DSL** will
 create a route at HTTP path `/`, which will print "Hello world!".
 
 ```kotlin
 @Get("/")
-fun root(): String {
-    return "Hello world!"
-}
+fun main() = "Hello world!"
 ```
 
 Note that dynamic route function may have parameters. Parameters will be taken from
@@ -98,7 +107,7 @@ Moreover, the result of the function will also be serialized to the HTTP respons
 In case you need full control over the HTTP response, you may return `HttpResponse` object,
 which will be passed to ApiGateway without any changes.
 
-For Ktor, the equivalent of the dynamic route is `routing`. Here is a simple example:
+For **Ktor**, the equivalent of the dynamic route is `routing`. Here is a simple example:
 ```kotlin
 class Server : Kotless() {
     override fun prepare(app: Application) {
@@ -111,23 +120,37 @@ class Server : Kotless() {
 }
 ``` 
 
+For **Spring Boot**, the equivalent of the dynamic route is `@GetMapping/@@PostMapping/...` or `@RequestMapping`.
+Here is a simple example:
+```kotlin
+@SpringBootApplication
+open class Application : Kotless() {
+    override val bootKlass: KClass<*> = this::class
+}
+
+@RestController
+object Pages {
+    @GetMapping("/")
+    fun main() = "Hello World!"
+}
+```
+
 ### Adding statics to your application
 
 Most of the real-world applications contain static resources, e.g. CSS and JS files. Serving static 
 resources with lambdas is a very wasteful spending of resources, so Kotless proposes a solution &mdash; 
 static resources mapped directly to S3.
 
-This code snippet will create a route at HTTP path `/file.css` with file `example.css`
+This code snippet for **Kotless DSL** will create a route at HTTP path `/file.css` with file `example.css`
 
 ```kotlin
 @StaticGet("/file.css", MimeType.CSS)
 val exampleCss = File("example.css")
 ```
 
-Note that the file will be resolved against `workingDir` set in Gradle configuration.
+Note that the file will be resolved against `staticsRoot` set in Gradle configuration.
 
-
-For Ktor, the equivalent of the static route is the static feature in `routing`. Here is a simple
+For **Ktor**, the equivalent of the static route is the static feature in `routing`. Here is a simple
 example:
 ```kotlin
 class Server : Kotless() {
@@ -140,6 +163,8 @@ class Server : Kotless() {
     }
 }
 ``` 
+
+For **Spring Boot**, static routes will be taken from `static` folder of resources as Spring Boot do during normal work.
 
 ### Running application locally
 
@@ -158,6 +183,6 @@ Kotless will download Terraform, generate deployment code, pack lambda, and, in 
 deploy the application to AWS. 
 
 As soon as the deployment is completed, your application will start serving requests at the
-Route53 DNS name you have assigned to it. 
+Route53 DNS name you have assigned to it or at technical name that was generated automatically. 
 
 

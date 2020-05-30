@@ -1,4 +1,4 @@
-Both Kotless and Ktor DSL both provide annotations to bind access to objects in 
+All DSLs provide annotations to bind access to objects in 
 your code with permissions granting on the side of the cloud provider.
 
 ### Resource annotations
@@ -31,7 +31,7 @@ Each usage of `Storage` object will grant the permission to code in which it was
 This means that if you use `Storage` object in an HTTP route, the lambda serving this route
 will have all permissions defined by the annotation.
 
-Using resource annotations wisely in your code will allow you to not worry about the permissions at all.
+Using resource annotations wisely in your code will allow you not to worry about the permissions at all.
 
 ### Permission level
 

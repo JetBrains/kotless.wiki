@@ -11,7 +11,7 @@ End-user tasks:
 * `plan` &mdash; task that "plans" the deployment. The result of this task is a log of changes
    that will be applied to the cloud provider (Terraform generated);
 * `destroy` &mdash; task that "destroys" the deployment. This task destroys all the resources
-   created by `deploy` task. By default, this task is hidden and can be enabled through extensions.
+   created by `deploy` task. By default, this task is hidden and can be enabled through Extensions API.
 * `local` &mdash; task that runs application locally.
 
 Service tasks:

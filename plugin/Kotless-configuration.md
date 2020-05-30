@@ -14,6 +14,8 @@ kotless {
             type = DSLType.Kotless
             //or for Ktor
             //type = DSLType.Ktor
+            //or for SpringBoot
+            //type = DSLType.SpringBoot
         }
     
         terraform {
@@ -50,22 +52,24 @@ terraform {
 }
 ```
 
-Note that the necessary version of Terraform will be downloaded automatically.
+Note that the chosen version of Terraform will be downloaded automatically.
 
 ## DSL configuration
 
-In a `dsl` configuration you must define type of DSL used: `DSLType.Kotless` 
-or `DSLType.Ktor`. 
+In a `dsl` configuration you may define type of DSL used: `DSLType.Kotless` 
+or `DSLType.Ktor`, otherwise type will be deduced from used DSL dependency.
 
-In case of Kotless DSL, you may change `workDirectory` variable &mdash; it is a folder that
-Kotless will use as a root to resolve all static route files. In Ktor DSL it is defined
-via `staticRootFolder` variable in code.
+In case of Kotless DSL and Spring Boot, you may change `staticsRoot` variable &mdash;
+it is a folder that Kotless will use as a root to resolve all static route files. 
+In Ktor DSL it is defined via `staticRootFolder` variable in code.
 
 ```kotlin
 dsl {
     type = DSLType.Kotless
     //or for Ktor
     //type = DSLType.Ktor
+    //or for Spring Boot
+    //type = DSLType.SpringBoot
 }
 ```
 
@@ -134,6 +138,6 @@ optimization {
 }
 ```
 
-Kotless lambdas can be autowarmed. It means that some scheduler will
+Kotless's lambdas can be autowarmed. It means that some scheduler will
 periodically (by default, each 5 minutes) call lambda to make sure
 it will not be displaced from the hot pool of cloud provider.

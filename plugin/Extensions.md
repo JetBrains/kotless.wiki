@@ -6,8 +6,8 @@ It may be useful in case you have some resource that cannot be created by Kotles
 itself, but is used by a Kotless-based application. For example, via Terraform extension,
 you can create a DynamoDB table that will be used by a Kotless-based application.
 
-At Extensions API you may configure the local runner for Ktor. For example, you can
-change port.
+At Extensions API you may configure the local runner. For example, you can change port or 
+enable AWS emulation.
 
 Also, via Extensions API, you can enable `destroy` task in Gradle. It is hidden by default
 for safety reasons.
