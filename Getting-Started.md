@@ -39,7 +39,7 @@ plugins {
     //Version of Kotlin should be 1.3.72+
     kotlin("jvm") version "1.3.72" apply true
 
-    id("io.kotless") version "0.1.4" apply true
+    id("io.kotless") version "0.1.5" apply true
 }
 ```
 
@@ -51,13 +51,13 @@ repositories {
     jcenter()
 }
 dependencies {
-    implementation("io.kotless", "lang", "0.1.4")
+    implementation("io.kotless", "lang", "0.1.5")
 
     //or for Ktor (Note, that Kotless bundles version 1.3.2)
-    //implementation("io.kotless", "ktor-lang", "0.1.4")
+    //implementation("io.kotless", "ktor-lang", "0.1.5")
 
     //or for Spring Boot (Note, that Kotless bundles version 2.3.0.RELEASE)
-    //implementation("io.kotless", "spring-boot-lang", "0.1.4")
+    //implementation("io.kotless", "spring-boot-lang", "0.1.5")
 }
 ```
 
