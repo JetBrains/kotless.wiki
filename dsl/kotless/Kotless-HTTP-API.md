@@ -101,7 +101,6 @@ object EntityConversionService: ConversionService {
 }
 ```
 
-
 #### Links
 
 Kotless provides extension functions to create links (href-s) to Kotless-based routes.

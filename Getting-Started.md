@@ -64,7 +64,6 @@ dependencies {
 }
 ```
 
-
 If you don't have an AWS account &mdash; stop here. Now you can use `local` task to run the application locally and debug it.
 If you want to continue &mdash; create AWS account following simple [instruction](https://hadihariri.com/2020/05/12/from-zero-to-lamda-with-kotless/) by Hadi Hariri.
 
