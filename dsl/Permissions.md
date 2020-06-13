@@ -1,9 +1,9 @@
-All DSLs provide annotations to bind access to objects in 
+All DSLs provide annotations to bind access to objects in
 your code with permissions granting on the side of the cloud provider.
 
 ### Resource annotations
 
-Resource annotations are, basically, annotations for classes, Kotlin static 
+Resource annotations are, basically, annotations for classes, Kotlin static
 `object`-s, functions, and properties, which state that access to this particular
 element in Kotlin requires permissions to a cloud provider resource stated in the annotation.
 
@@ -35,10 +35,10 @@ Using resource annotations wisely in your code will allow you not to worry about
 
 ### Permission level
 
-Permissions are granted for one of three groups of operations: Read, Write and ReadWrite. 
+Permissions are granted for one of three groups of operations: Read, Write and ReadWrite.
 Each group's name gives a pretty clear idea of the operations in it.
 
-Note that all modification/configuration operations are also covered by the Write permission. 
+Note that all modification/configuration operations are also covered by the Write permission.
 Batch operations are included in the same group as the single call operations.
 
 Permissions were grouped for two reasons. First of all, we wanted to make the permission abstract

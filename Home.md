@@ -4,7 +4,7 @@
 [![gradlePluginPortal](https://img.shields.io/maven-metadata/v.svg?label=gradlePluginPortal&metadataUrl=https%3A%2F%2Fplugins.gradle.org%2Fm2%2Fio.kotless%2Fio.kotless.gradle.plugin%2Fmaven-metadata.xml?style=flat)](https://plugins.gradle.org/plugin/io.kotless)
 
 
-Kotless stands for Kotlin serverless framework. 
+Kotless stands for Kotlin serverless framework.
 
 Its focus lies in reducing the routine of serverless deployment creation and generating it straight from the code of the application itself.
 

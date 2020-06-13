@@ -1,7 +1,7 @@
 Kotless DSL provides simple yet powerful DSL to create HTTP-based
-applications. It includes annotations to create HTTP routes, deploy 
+applications. It includes annotations to create HTTP routes, deploy
 static files, extensible serialization, HTTP request interceptors,
-and links API. 
+and links API.
 
 Let us take a look at these features one by one.
 
@@ -21,10 +21,10 @@ primitive types will be done automatically. Also, you can [extend
 deserialization](#Serialization) to support non-primitive types as function parameters.
 
 Serialization of the result will also be done automatically. Nevertheless, it is
-possible to return data as `HttpResponse` &mdash; in this case no serialization will 
+possible to return data as `HttpResponse` &mdash; in this case no serialization will
 be performed.
 
-Here is a simple snippet of dynamic `Get` route: 
+Here is a simple snippet of dynamic `Get` route:
 
 ```kotlin
 @Get("/")
@@ -36,12 +36,12 @@ fun root(): String {
 #### Context
 
 During the processing of HTTP request `KotlessContext.HTTP` object is available
-for user. 
+for user.
 
-Context includes current HTTP request at field `request`. 
+Context includes current HTTP request at field `request`.
 
 Note that a call to `request` may throw `KotlinNullPointerException` if this
-call is performed not in the context of HTTP request processing (basically, not 
+call is performed not in the context of HTTP request processing (basically, not
 in an HTTP route).
 
 #### Interceptor
@@ -75,7 +75,7 @@ object AuthInterceptor: HttpRequestInterceptor {
 
 Kotless uses `ConversionService` implementations to deserialize parameters of the
 request and serialize them in links. `DefaultConversionService` supports
-serialization and deserialization of primitive Kotlin types. 
+serialization and deserialization of primitive Kotlin types.
 
 In case you need to support custom types deserialization, you will need to
 create Kotlin static `object` implementing interface `ConversionService`.
@@ -122,15 +122,15 @@ val preparedLink = API::root.href("parameter")
 
 ### Static
 
-Static HTTP API of Kotless is a convenient way of creating HTTP routes 
-that are served via static files. 
+Static HTTP API of Kotless is a convenient way of creating HTTP routes
+that are served via static files.
 
 To create static route you need to use `@StaticGet` annotation.
 
 Note that this annotation has severe limitations on an annotated object.
 
-The property under annotation must have a value instantiated directly 
-with `java.io.File(String)` constructor, and the path should be relative to 
+The property under annotation must have a value instantiated directly
+with `java.io.File(String)` constructor, and the path should be relative to
 `workingDir` of Kotless.
 
 Here is a simple snippet of static route creation:

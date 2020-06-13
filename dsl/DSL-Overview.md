@@ -1,6 +1,7 @@
-Domain Specific Languages used by Kotless provide a way of defining serverless applications. 
+Domain Specific Languages used by Kotless provide a way of defining serverless applications.
 
 Right now, there are two DSLs supported:
+
 * Ktor DSL &mdash; Ktor engine that is introspected by Kotless. You are using standard Ktor syntax and Kotless generates deployment for it.
 * Kotless DSL &mdash; Kotless own DSL that provides annotations to declare routing, scheduled events, etc.
 

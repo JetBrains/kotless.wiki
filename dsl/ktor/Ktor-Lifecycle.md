@@ -9,7 +9,7 @@ it will not be displaced from the hot pool of the cloud provider.
 
 Each call triggers the `LambdaWarming` event.
 
-Here is a simple snippet of HTTP connection warming subscribed to this 
+Here is a simple snippet of HTTP connection warming subscribed to this
 event:
 
 ```kotlin

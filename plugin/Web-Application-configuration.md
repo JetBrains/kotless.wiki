@@ -1,4 +1,4 @@
-Web Application configuration in a Kotless gradle plugin defines project-specific 
+Web Application configuration in a Kotless gradle plugin defines project-specific
 deployment configuration.
 
 You may set `route53` variable &mdash; it defines a Route53 alias for your

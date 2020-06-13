@@ -1,7 +1,8 @@
-Kotless gradle plugin is a key component in Kotless architecture. It tightens up 
+Kotless gradle plugin is a key component in Kotless architecture. It tightens up
 the abstract representation of Serverless application and its actual deployment.
 
 The plugin defines several tasks to deploy Kotless-based application:
+
 * `generate` &mdash; generates Terraform code from Kotlin code written using Kotless DSL;
 * `plan` &mdash; executes `plan` Terraform operation on generated Terraform code;
 * `deploy` &mdash; executes `apply` Terraform operation on generated Terraform code;
@@ -11,10 +12,11 @@ The plugin defines several tasks to deploy Kotless-based application:
 Note that actual lambdas jars are prepared using `shadowJar` plugin. Still, you can
 use custom archive via `setArchiveTask(...)`
 
-Furthermore, Kotless gradle plugin defines certain configurations of 
+Furthermore, Kotless gradle plugin defines certain configurations of
 Kotless-based application deployment.
 
 Following configurations are available via the plugin:
+
 * Kotless config &mdash; configuration of Terraform, its cloud provider, kotless-used buckets,
   and global optimizations;
 * Web Application configs &mdash; configuration of lambdas used in a specific web application, its alias,
@@ -23,6 +25,7 @@ Following configurations are available via the plugin:
   For example, it may enable `destroy` task or add user's Terraform files to deployment code.
 
 Here is a simple snippet of the whole configuration:
+
 ```kotlin
 kotless {
     //see details in a Plugin/Kotless Configuration

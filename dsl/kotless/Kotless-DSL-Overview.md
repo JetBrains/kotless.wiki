@@ -2,6 +2,7 @@ Kotless DSL is a set of interfaces to various subsystems helping you
 to build your serverless application.
 
 It includes:
+
 * HTTP API &mdash; DSL to create HTTP-based applications;
 * Events API &mdash; annotations to subscribe to events;
 * Lifecycle Control &mdash; interfaces to control and extend lambda lifecycle;
